@@ -1,0 +1,62 @@
+Write a short critical reflection addressing the following: 
+
+where your model performs as expected
+
+where predictions become unstable or inconsistent
+
+where confidence scores appear misleading 
+
+how misclassifications relate to: 
+
+your dataset structure
+
+your label and taxonomy decisions 
+
+missing or collapsed distinctions 
+
+Use these prompts as guidance: 
+
+What does the model consistently fail to recognise?
+Which distinctions disappear once the system must decide?
+What feels obvious to you as a human but is not legible to the model?
+How do your Week 1 and Week 2 decisions reappear as model behaviour? 
+
+
+
+https://teachablemachine.withgoogle.com/models/fPX2H8EYt/
+
+
+
+My model performs as expected when the live input closely matches the training images. 
+When the palm is open, fingers are spread, and the hand is in the center of the frame at a suitable distance, 
+it is generally consistently identified as "hand_raised"; 
+when the hand is clenched into a fist, fingers are closed, and the posture is clear, it is generally identified as "hand_gripped". 
+This shows that it has indeed learned some simple features such as "the overall outline/degree of opening and closing of the hand", 
+so the output is very consistent under standard postures.
+
+However, once the visual conditions change slightly, the prediction becomes unstable and may even jump between the two classes.
+For example, if a fist covers the face, the model won't be able to distinguish which class it belongs to, resulting in label flipping.
+This indicates that the model is also sensitive to cues other than pose, which fluctuate continuously in real-time input.
+
+Confidence scores can therefore be misleading. 
+High confidence (e.g., 84% or even 100%) does not necessarily mean the model “understands” the gesture in a human sense. 
+It may instead be matching contextual shortcuts that co-occur in the dataset. 
+It can be difficult to identify which class it is when we change positions.
+So confidence scores reflect similarity to the training context more than robust gesture recognition.
+
+These misclassifications are directly related to my dataset structure and label/classification method: 
+I compressed the complex world of gestures into two broad classes (raised vs. gripped), 
+but there are actually many other states such as a half-clenched fist, fingers not fully extended, different thumb postures, 
+an open palm but tilted angle, blurring caused by hand movement, and "same gestures but different distances/positions/occlusions." 
+When the system has to make a classification, the model can only grasp coarser features or use background shortcuts to select an answer.
+What is intuitive to humans is not "readable" to the model because training samples may not cover all variations.
+
+This is where my Week 1 (data collection) and Week 2 (taxonomy) decisions reappear as model behaviour.
+If the composition/background/distance of the two classes is not random enough when collecting samples in Week 1, 
+and the range of pose variation for each class is unbalanced, the model will learn a bias. 
+If the taxonomy in Week 2 only provides two coarse labels, it is equivalent to forcibly attaching a large number of boundary samples to a certain class. 
+When the model encounters these boundary states in real-world scenarios, it will become unstable, the scores will be misleading, and it will flip back and forth. 
+
+Overall, the most common "recognition failures" are not standard gestures, 
+but those that still appear to humans as the same gesture but have undergone changes in angle/occlusion/scale/lighting, 
+as well as transitional gestures between open and clenched fists—these are precisely the blind spots created by your current data structure and classification collapse.

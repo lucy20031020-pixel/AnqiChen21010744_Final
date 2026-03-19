@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Friction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true">
+    <div class="page-progress__bar" id="progressBar"></div>
+  </div>
+
+  <aside class="rail">
+    <div class="rail__inner">
+      <p class="rail__eyebrow">2025 - 2026<br>MA Internet Equalities</p>
+      <h1 class="rail__title">Computational Inequalities Storyboard</h1>
+      <p class="rail__eyebrow">Design by Anqi Chen</p>
+
+      <nav class="rail__nav" aria-label="Panel navigation">
+        <a href="#panel-1" class="nav-dot active"><span>1</span><small>System & Context</small></a>
+        <a href="#panel-2" class="nav-dot"><span>2</span><small>Data & Representation</small></a>
+        <a href="#panel-3" class="nav-dot"><span>3</span><small>Classification & Taxonomy</small></a>
+        <a href="#panel-4" class="nav-dot"><span>4</span><small>Model & Evaluation</small></a>
+        <a href="#panel-5" class="nav-dot"><span>5</span><small>Sensing & Infrastructure</small></a>
+        <a href="#panel-6" class="nav-dot"><span>6</span><small>Interface & Change</small></a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="panels">
+    <header class="main-hero">
+      <h1>CAPTCHA:<br>An Unequal Verification Burden</h1>
+    </header>
+
+    <section class="panel panel--dark" id="panel-1">
+      <div class="panel__card">
+        <h2>System & Context</h2>
+        <p class="panel__question">What system am I studying and who does it affect?</p>
+
+        <div class="panel1-layout panel1-layout--align-question">
+          <div class="panel1-main">
+            <p>
+             The “Completely Automated Public Turing Test to tell Computers and Humans Apart” (CAPTCHA)
+             is a popular challenge-response based test that differentiate between real human users and bots on websites. 
+             It is used to protect online services from abuse, spam, and fraud. (Ahn et al., 2004) 
+            </p>
+            <p>
+             The CAPTCHA system comes in various forms, including text-based, image-based, audio-based, and interactive challenges.
+             It is widely used across the internet, affecting millions of users daily. To defend against automated attacks, 
+             CAPTCHA systems often introduce distorted text, complex image grids, or time-sensitive tasks that can be difficult for some users to solve.
+            </p>
+            <p>
+              This project aims to explore how CAPTCHA creates an unequal verification burden by relying on hidden categories, 
+              data representations, and evaluation metrics that do not account for the diversity of user experience and ability.
+            </p>
+            <p>
+              The people most affected by CAPTCHA’s unequal burden include those with disabilities,
+               older adults, non-native speakers, and users with limited digital literacy.
+            </p>
+            <p>
+              Most CAPTCHA state that they are designed to be accessible, but in practice,
+               many users face significant challenges that can lead to frustration, exclusion, and reduced access to online services.
+            </p>
+            <p>
+              This project aims to study the impact of overly difficult CAPTCHA systems.
+            </p>
+          </div>
+
+          <aside class="captcha-side captcha-side--align-question" aria-label="Google reCAPTCHA Demo">
+            <h3>Google reCAPTCHA Demo</h3>
+            <p>
+              Note: This is a live demo of Google reCAPTCHA. If image-based challenges do not load, 
+              it may be due to network issues, browser settings, or ad blockers. Try to open this page in
+              incognito with Chrome.
+            </p>
+            <div class="g-recaptcha" 
+                 data-sitekey="6LdL94wsAAAAAH5W2sb6CsnzFXF2Hze6Hz4CeTX8" 
+                 data-type="image" 
+                 data-callback="onCaptchaSuccess">
+            </div>
+            <p> <br>
+              This demo is for illustrative purposes only. It may not reflect the full range of CAPTCHA challenges or user experiences.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--light" id="panel-2">
+      <div class="panel__card">
+        <h2>Data Creation & Representation</h2>
+        <p class="panel__question">What becomes data, and what is missing?</p>
+        <div class="two-col">
+          <article class="mini-card">
+            <p>
+              CAPTCHA systems turn user behaviour into data by reducing access into measurable actions:           
+              clicks, selections, response times, cursor movements, typing patterns, retry counts, and device signals.
+              <br><br>
+              These representations assume that legitimate users can recognise images, read distorted text, follow instructions quickly,
+              and interact in ways that match expected patterns of “normal” human behaviour.
+              <br><br>
+              What becomes data is not the user’s full experience of access, but the user as a set of behavioural signals that can be classified as human or suspicious.
+              <br><br>
+              What is missing are the unequal conditions that shape how different people encounter and complete CAPTCHA tasks. (Berton et al., 2020)
+            </p>
+            <h3>A. Baseline Dataset (Normative Users)</h3>
+            <p>
+              This dataset reflects the kinds of users CAPTCHA systems are effectively designed around.
+              <br><br>
+              It assumes clear vision, fast response, familiarity with common objects and language, 
+              stable motor control, reliable internet access, and up-to-date devices. 
+              CAPTCHA design also often assumes that users can interpret images, text, and interface prompts without confusion.
+              <br><br>
+              As a result, users with visual impairments, cognitive differences, language barriers, low digital literacy, slower devices, 
+              unstable internet connections, or limited cultural familiarity with the test content are underrepresented in how the system defines “normal” behaviour.
+              <br><br>
+              This absence is not accidental. It reflects what CAPTCHA systems are designed to optimise for, what counts as successful verification,
+              and which kinds of difficulty are treated as individual failure rather than structural inequality.
+            </p>
+            <h3>B. Counter Dataset (Non-Normative Users)</h3>
+            <p>
+              To challenge these assumptions, a small counter dataset is introduced.
+              <br><br>
+              This dataset includes users who may take longer to respond, misrecognise image categories, struggle with distorted text, rely on assistive technologies,
+              use older devices, or face language and accessibility barriers during verification.
+              <br><br>
+              It functions as a counter-representational dataset designed to reveal where existing CAPTCHA assumptions fail, and how systems that appear neutral can reproduce unequal access.
+            </p>
+
+          </article>
+          <article class="mini-card">
+            <h3>Captcha Examples</h3>
+            <ul class="captcha-examples panel2-gallery">
+              <li>
+                <img src="images/Picture1.png" alt="CAPTCHA example" />
+              </li>
+              <li class="captcha-example-notes">
+                <p>They show how different types of challenges can be used to verify users:</p>
+                <ul class="captcha-example-list">
+                  <li>Slide CAPTCHA: Users drag a slider to complete a puzzle.</li>
+                  <li>IconCruch CAPTCHA: Users swap images to meet three identical items in a row.</li>
+                  <li>IconMatch CAPTCHA: Users select all images that match a given pattern or object.</li>
+                  <li>Icon CAPTCHA: Users select the correct icon in the correct sequence.</li>
+                  <li>Gobang CAPTCHA: Users place a piece in the correct position on a grid to complete a pattern.</li>
+                  <li>Puzzle CAPTCHA: Users place pieces to complete a picture.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--accent" id="panel-3">
+      <div class="panel__card">
+        <h2>Classification & Taxonomy</h2>
+        <p class="panel__question">How does the system decide what counts?</p>
+        <div class="two-col panel3-grid">
+          <div>
+            <p>
+              CAPTCHA systems rely on implicit taxonomies of what valid human behaviour should look like.
+              <br><br>
+              Their design is shaped by assumptions about how a legitimate user should see, read, recognise, click, type, and respond within a limited time.
+              <br><br>
+              This creates a narrow category of legibility.
+              Users who deviate are not classified through a different logic; they are forced into behavioural categories designed for normative users.
+              <br><br>
+              It is a category design problem.
+            </p>
+            <h3>Counter Taxonomy: When the Same Labels Break</h3>
+            <p>
+              The counter dataset is evaluated using the same taxonomy as the baseline dataset.
+              <br><br>
+              No new top-level labels are introduced, which is intentional. 
+              The aim is to show how the same categories behave differently when applied to users they were never designed to account for.
+              <br><br>
+              A slow response, repeated failure, uncertain clicking, or unusual interaction pattern may be classified as suspicious behaviour under the existing system.
+              <br><br>
+              But in the counter dataset, these patterns may reflect disability, language barriers, unfamiliarity, device limitations, or other unequal conditions of access.
+              <br><br>
+              Misclassification here is not simply a user input error.
+              <br><br>
+              It is evidence that the taxonomy itself encodes assumptions about speed, clarity, ability, and normative access.
+            </p>
+          </div>
+          <div class="panel3-table-wrap">
+            <table class="panel3-table">
+              <thead>
+                <tr>
+                  <th scope="col"> </th>
+                  <th scope="col">BASELINE TAXONOMY</th>
+                  <th scope="col">COUNTER TAXONOMY</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="panel3-label">Input</th>
+                  <td class="panel3-cell">
+                    Consistent, fast, and legible interaction
+                  </td>
+                  <td class="panel3-cell">
+                    Slower, uneven, or assisted interaction
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="panel3-label">Top-level label</th>
+                  <td class="panel3-cell">
+                    Human / Robot
+                  </td>
+                  <td class="panel3-cell">
+                    Human / Robot
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="panel3-label">Sub-classification</th>
+                  <td class="panel3-cell">
+                    None. Single label used by the system.
+                  </td>
+                  <td class="panel3-cell">
+                    <ul class="panel3-tags">
+                      <li>cognitive impairment</li>
+                      <li>low vision</li>
+                      <li>motor impairment</li>
+                      <li>language barrier</li>
+                      <li>assistive technology</li>
+                      <li>device limitation</li>
+                      <li>fatigue</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="panel3-label">Taxonomic implication</th>
+                  <td class="panel3-cell">
+                    Difference collapses into one class and is treated as suspicious.
+                  </td>
+                  <td class="panel3-cell">
+                    Difference becomes legible, but remains unsupported by the original category design.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--light" id="panel-4">
+      <div class="panel__card">
+        <h2>Model & Evaluation Failure</h2>
+        <p class="panel__question">How does the system misread?</p>
+        <div class="two-col panel4-grid">
+          <div>
+            <p>
+              Empirical research and accessibility studies show that CAPTCHA systems often perform unevenly across different users,
+               especially when tasks depend on vision, speed, language comprehension, or culturally specific recognition.
+              <br><br>
+              Failure rates are often higher for users with visual impairments, cognitive differences, limited language proficiency, 
+              low digital literacy, or poor device and network conditions. Typical failure patterns include repeated rejection, 
+              excessive challenge loops, misclassification of legitimate users as suspicious, and inability to complete the verification process at all.
+              <br><br>
+              These failures are structural.
+              <br><br>
+              CAPTCHA systems are optimised to minimise risk for the majority case. During evaluation, 
+              performance is usually measured through security success rates, bot detection accuracy, 
+              completion rates, or time-to-complete metrics. These measures privilege users who can quickly 
+              and correctly perform the expected task, while users who struggle are more easily absorbed into the category of friction, anomaly, or false positive.
+              <br><br>
+              Misrecognition is therefore produced by training and evaluation choices, not by individual users.          
+            </p>
+            <p>
+              Users with learning disabilities had a lower success rate on text-based CAPTCHA than users without learning disabilities (58.3% vs 74.3%), 
+              showing that the same test can produce unequal outcomes across user groups (Gafni and Nagar, 2016).
+              <br><br>
+              Visually impaired users also faced greater barriers, with a 27.1% abandonment rate compared with 14.86% for 
+              non-visually impaired users, suggesting that CAPTCHA can exclude legitimate users as well as block bots (Berton et al., 2020).
+            </p>
+
+          </div>
+          <article class="mini-card">
+            <h3>Failure on Non-Normative Users</h3>
+            <ul class="captcha-examples panel4-gallery panel4-gallery--small" aria-label="Panel 4 examples">
+              <li>
+                <img src="images/Picture2.png" alt="CAPTCHA example" />
+              </li>
+              <li>
+                <img src="images/Picture3.png" alt="CAPTCHA example" />
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--dark" id="panel-5">
+      <div class="panel__card">
+      <h2>Sensing &amp; Synthetic Distortion</h2>
+      <h3>Where does inequality appear before or beyond the model?</h3>
+
+        <p>
+          Inequality in CAPTCHA systems does not begin at the final verification decision.
+          It appears before the model, at the level of sensing and interface capture, and continues beyond the model, 
+          at the level of infrastructure, device conditions, platform security priorities, and who has the power to define suspicious behaviour.
+        </p>
+
+        <h4>Sensing: before the model</h4>
+
+        <p>
+          CAPTCHA systems first encounter users through interfaces, browsers, and devices.
+          This sensing stage translates a live user interaction into clicks, cursor traces, 
+          response times, keystrokes, touch gestures, browser metadata, and network signals before any access decision is made.
+
+          <br><br>
+          When a user interacts slowly, hesitates, zooms, misclicks, or struggles to interpret an image or instruction, 
+          the session remains intact, but the system’s interpretation can become unstable. Confidence in legitimacy drops, 
+          additional challenges are triggered, and the user may be pushed into repeated verification loops.
+          <br><br>
+          This shows that inequality is produced before classification, at the moment human access is translated into computable behaviour.
+        </p>
+
+        <h4>Synthetic distortion and infrastructural limits: beyond the model</h4>
+
+        <p>
+          To probe these limits, the project introduces a counter taxonomy.
+
+          This counter taxonomy includes user categories that are often marginal to mainstream CAPTCHA design, 
+          such as users with cognitive impairments, low vision, language barriers, limited digital literacy, or other access needs.
+          <br><br>
+          These categories are used to show how CAPTCHA verification is built around a narrow model of legibility, speed, perception, and interaction.
+          <br><br>
+          The purpose reveals how existing verification logic already assumes a normative user and fails when applied across unequal conditions of access.
+
+          However, the capacity to generate challenge complexity does not mean the system can fairly account for diverse users.
+
+          Building a CAPTCHA system that reliably supports non-normative users would require:
+        </p>
+
+        <ul>
+          <li>extensive accessibility testing</li>
+          <li>multilingual and culturally varied challenge design</li>
+          <li>support for disability and assistive technologies</li>
+          <li>broader evaluation beyond security accuracy</li>
+          <li>infrastructural commitment to inclusive access rather than only fraud prevention</li>
+        </ul>
+
+        <p>
+          These requirements are structurally weak in many real systems.
+          <br><br>
+          The same actors who control platform security infrastructure also define what kinds of behaviour are worth 
+          trusting, what kinds of friction are acceptable, and which failures are treated as necessary trade-offs. 
+          Outside this infrastructure, unequal access remains statistically marginal and operationally ignored.
+        </p>
+      </section>  
+      </div>
+    </section>
+
+    <section class="panel panel--light" id="panel-6">
+      <div class="panel__card">
+        <h2>Interface, Intervention &amp; Change</h2>
+        <h3>What do I change and why?</h3>
+
+        <p>
+          This project does exposes how inequality emerges across the system pipeline from sensing, to representation, 
+          to classification, to evaluation without altering the underlying verification model.
+        </p>
+
+        <h4>Revealing the computational pipeline</h4>
+
+        <p>
+          By exposing user interaction data alongside system assumptions and verification failures, the interface shows that access denial is not an isolated error.
+
+          It is the outcome of a pipeline:
+        </p>
+
+        <ul>
+          <li>sensing assumptions</li>
+          <li>representational omissions</li>
+          <li>taxonomic rigidity</li>
+          <li>optimisation toward normative users</li>
+        </ul>
+
+        <p>
+          Failure is reframed as systemic, not individual.
+        </p>
+
+        <h4>Why this intervention matters</h4>
+
+        <p>
+          The project demonstrates why such access matters and who is excluded from it.
+
+          The intervention makes visible a form of inequality that often remains hidden: not only who fails verification, but who is expected to pass easily in the first place.
+        </p>
+
+        <h4>Tools and methods as critical choices</h4>
+
+        <p>
+          Each tool is selected to expose a specific layer of the system pipeline:
+        </p>
+
+        <ul>
+          <li>
+            <strong>HTML, CSS, and JavaScript</strong> create the user-facing interface, translating CAPTCHA logic into a visible and navigable experience rather than an invisible security layer.
+          </li>
+          <li>
+            <strong>Synthetic CAPTCHA generation</strong> is used to produce distorted text, ambiguous image tasks, low-contrast prompts, and escalating challenge sequences, showing how difficulty is constructed rather than naturally given.
+          </li>
+          <li>
+            <strong>Interaction logging</strong> captures clicks, timing, retries, hesitation, and completion patterns, revealing how user behaviour becomes data before a pass/fail decision is made.
+          </li>
+          <li>
+            <strong>Comparative datasets</strong> are used to contrast normative and non-normative users, showing how the same challenge produces unequal outcomes under different conditions of vision, language, literacy, or device access.
+          </li>
+          <li>
+            <strong>Visualisation tools</strong> are used to display failure rates, retries, completion gaps, and friction patterns, framing exclusion as a structural effect rather than an individual mistake.
+          </li>
+          <li>
+            <strong>Narrative interface design</strong> helps connect technical verification processes to broader questions of access, governance, and infrastructural power.
+          </li>
+        </ul>
+
+        <p>
+          By making the computational pipeline legible, the project reveals how inequality is produced not by suspicious users, but by systems designed around narrow assumptions about speed, recognition, ability, and normal access.
+        </p>
+        </div>
+        <a class="button" href="#panel-1">Back to top</a>
+      </div>
+    </section>
+
+    <section class="panel panel--light panel--references" id="references">
+      <div class="panel__card">
+        <h2>References</h2>
+        <p class="panel__question">Sources and supporting materials.</p>
+        <ol class="reference-list">
+          <li>Berton, R., Gaggi, O., Kolasinska, A., Palazzi, C.E. and Quadrio, G. (2020). Are CAPTCHAs preventing robotic intrusion or 
+            accessibility for impaired users? 2020 IEEE 17th Annual Consumer Communications & Networking Conference (CCNC), [online] pp.1–6. Available at: https://doi.org/10.1109/ccnc46108.2020.9045468.‌
+          </li>
+          <li>Gafni, R. and Nagar, I. (2016). CAPTCHA: Impact on User Experience of Users with Learning Disabilities.
+             Interdisciplinary Journal of e-Skills and Lifelong Learning, 12, pp.207–223. Available at:https://doi.org/10.28945/3612.
+          </li>
+          <li>Gutub, A. and Kheshaifaty, N. (2023). Practicality analysis of utilizing text-based CAPTCHA vs. graphic-based CAPTCHA authentication.
+             Multimedia Tools and Applications. Available at: https://doi.org/10.1007/s11042-023-15586-5.
+          </li>
+          <li>Jain, M., Tripathi, R., Bhansali, I. and Kumar, P. (2019). Automatic Generation and
+             Evaluation of Usable and Secure Audio reCAPTCHA. The 21st International ACM SIGACCESS Conference on Computers and Accessibility. Available at:https://doi.org/10.1145/3308561.3353777.
+          </li>
+          <li>O. Gaggi, “A study on Accessibility of Google ReCAPTCHA Systems,” Open Challenges in Online Social Networks, Jun. 2022, Available at: https://doi.org/10.1145/3524010.3539498.</li>
+          <li>von Ahn, L., Blum, M. and Langford, J. (2004). Telling humans and computers apart automatically. Communications of the ACM, 
+             47(2), pp.56–60. Available at: https://doi.org/10.1145/966389.966390.‌
+          </li>
+          
+
+        </ol>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    function onCaptchaSuccess(token) {
+      console.log("CAPTCHA verification successful. Token:", token);
+      // Add your logic here, such as form submission or API calls
+    }
+  </script>
+</body>
+</html>
+
+
+git add .   
+git commit -m "update"
+git branch -M main    
+git push -u origin main

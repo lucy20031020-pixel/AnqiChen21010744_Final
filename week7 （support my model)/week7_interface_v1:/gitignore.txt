@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and cache
+*.log
+npm-debug.log*
+.npm
+.vite/
+
+# Environment
+.env
+.env.local
+.env.*.local

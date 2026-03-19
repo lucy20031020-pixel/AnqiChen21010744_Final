@@ -1,0 +1,51 @@
+Write short notes addressing: 
+
+where accuracy metrics appear misleading 
+
+what confusion matrices reveal that accuracy alone hides 
+
+which kinds of language are repeatedly misread 
+
+how aggregation smooths over uneven failure 
+
+
+Use these prompts: 
+
+What kinds of errors repeat across the dataset? 
+
+Which misreads disappear when results are averaged? 
+
+Who is most likely to be misrepresented by this system? 
+
+
+
+Overall accuracy may appear high because many obviously positive sentences are correctly classified as POSITIVE. 
+However, there is a problem that the model's systematic misreading of complex expressions (such as transitional sentences, metaphors, and literary expressions).
+For example, "I have not failed..." is classified as NEGATIVE with high confidence. 
+While the model may perform well on most simple sentences, it repeatedly makes mistakes on complex expressions. 
+Accuracy, as an overall average, fails to reflect this structural problem.
+
+A confusion matrix shows which specific categories the model confuses between. 
+For example: Sentences containing words like "hate," "fail," and "stupid" are frequently classified as NEGATIVE.
+Sentences containing negative transition structures are easily misclassified.
+Accuracy only tells us "how many were correct," but a confusion matrix reveals "where the errors occurred." 
+It shows that certain language structures are systematically misclassified, rather than being random mistakes.
+
+The data shows that the following types were repeatedly misclassified:
+1. Sentences containing negative words but expressing positive values ​​overall
+2. Inspirational quotes (containing words like "fail" and "hate")
+3. Metaphorical or figurative expressions
+4. Literary or rhetorical expressions
+5. Mild humor or irony
+The model clearly relies on keyword judgment rather than understanding context or sentence structure.
+
+Based on data characteristics, those most likely to be misrepresented include:
+1. People who use literary expressions or rhetorical language
+2. People who use contrastive structures to express complex emotions
+3. People who use metaphorical or symbolic language
+4. People who express value positions rather than direct emotions
+The system is better at processing direct, simple emotional expressions than complex or abstract ones.
+
+The errors in this model are not random, but structural. 
+It tends to judge sentiment based on surface-level vocabulary and compress the complexity of language. 
+Overall accuracy may appear good, but it actually hides persistent misinterpretations of specific expressions.

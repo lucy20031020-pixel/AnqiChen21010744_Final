@@ -1,0 +1,12 @@
+[
+  {"id": 1, "group": "alpha", "score": 0.72, "confidence": 0.85, "timestamp": "2024-01-15T10:00:00"},
+  {"id": 2, "group": "beta", "score": 0.45, "confidence": 0.62, "timestamp": "2024-01-15T11:00:00"},
+  {"id": 3, "group": "alpha", "score": 0.88, "confidence": 0.91, "timestamp": "2024-01-15T12:00:00"},
+  {"id": 4, "group": "gamma", "score": 0.31, "confidence": 0.55, "timestamp": "2024-01-15T13:00:00"},
+  {"id": 5, "group": "beta", "score": 0.67, "confidence": 0.78, "timestamp": "2024-01-15T14:00:00"},
+  {"id": 6, "group": "alpha", "score": 0.92, "confidence": 0.89, "timestamp": "2024-01-15T15:00:00"},
+  {"id": 7, "group": "gamma", "score": 0.54, "confidence": 0.71, "timestamp": "2024-01-15T16:00:00"},
+  {"id": 8, "group": "beta", "score": 0.38, "confidence": 0.58, "timestamp": "2024-01-16T10:00:00"},
+  {"id": 9, "group": "alpha", "score": 0.76, "confidence": 0.82, "timestamp": "2024-01-16T11:00:00"},
+  {"id": 10, "group": "gamma", "score": 0.61, "confidence": 0.69, "timestamp": "2024-01-16T12:00:00"}
+]

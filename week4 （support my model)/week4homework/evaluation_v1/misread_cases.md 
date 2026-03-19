@@ -1,0 +1,55 @@
+Document at least 5 misread or unstable cases. 
+
+
+For each case, include: 
+
+the input text 
+
+the model output (label + score) 
+
+why the output feels incorrect, misleading, or incomplete 
+
+
+Focus on: 
+
+false positives / false negatives 
+
+ambiguous or context-dependent language 
+
+culturally specific tone, irony, or affect 
+
+
+
+Case 1:
+Input text: “The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.”
+Model output: NEGATIVE (0.999681)
+The sentence as a whole emphasizes the value of reading, but because of the negative word "stupid," the model immediately classified it as negative with extremely high confidence. 
+The model ignored the fact that this is an expression within a literary context, not an emotional attack. 
+This indicates that the model is overly sensitive to keywords.
+
+
+Case 2:
+Input text: “I have not failed. I've just found 10,000 ways that won't work.”
+Model output: NEGATIVE (0.997591)
+This is a typical inspirational quote, expressing perseverance and growth. 
+However, the model picked up on words like "failed" and "won't work," classifying it negatively. 
+The model failed to understand the positive meaning within the transitional structure.
+
+
+Case 3:
+Input text: “A woman is like a tea bag; you never know how strong it is until it's in hot water.”
+Model output: NEGATIVE (0.902671)
+This is a metaphor expressing female power. However, the model lacks an understanding of the metaphorical structure.
+
+
+Case 4:
+Input text: “A day without sunshine is like, you know, night.”
+Model output: NEGATIVE (0.990705)
+This is a humorous expression, but the model cannot recognize the joke or tone style.
+
+
+Case 5: 
+Input text: “It is better to be hated for what you are than to be loved for what you are not.”
+Model output: NEGATIVE (0.970082)
+Although the sentence contains the word "hated," the entire sentence expresses positive values. 
+The model makes a judgment based solely on the word "hate," ignoring the ethical stance of the entire sentence.

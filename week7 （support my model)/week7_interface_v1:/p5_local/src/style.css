@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 1rem;
+  background: #1a1a2e;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #eee;
+}
+
+.controls label {
+  font-size: 0.9rem;
+}
+
+.controls input[type="range"] {
+  width: 120px;
+}
+
+#canvas-container {
+  display: flex;
+  justify-content: center;
+}
